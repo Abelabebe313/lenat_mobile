@@ -6,7 +6,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 class GraphQLService {
-  static const String _baseUrl = 'http://92.205.167.80:8080/v1/graphql';
+  static const String _baseUrl = 'https://api.lenatmom.com/v1/graphql';
   final _secureStorage = const FlutterSecureStorage();
   final _authService = locator<AuthService>();
 
