@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:lenat_mobile/view/market/cart/cart_viewmodel.dart';
-import 'package:lenat_mobile/view/profile/profile_viewmodel.dart';
 import 'package:provider/provider.dart';
 
-import 'package:lenat_mobile/core/colors.dart';
 import 'package:lenat_mobile/view/market/market_viewmodel.dart';
 import 'package:lenat_mobile/view/market/widgets/product_detail_page.dart';
 import 'package:lenat_mobile/view/market/widgets/market_item_widget.dart';
@@ -44,7 +42,6 @@ class _ProductListingViewState extends State<ProductListingView> {
 
   @override
   Widget build(BuildContext context) {
-    final profileViewModel = Provider.of<ProfileViewModel>(context);
     final marketViewModel = Provider.of<MarketViewModel>(context);
 
     // Filter products based on search query

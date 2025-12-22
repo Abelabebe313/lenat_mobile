@@ -5,7 +5,7 @@ class CartItemModel {
   final String title;
   final String? size;
   final String? color;
-  final int price;
+  final double price;
   int quantity;
 
   CartItemModel({
@@ -19,7 +19,7 @@ class CartItemModel {
   });
 
   // Calculate total price for this item
-  int get totalPrice => price * quantity;
+  double get totalPrice => price * quantity;
 
   // Convert to JSON for storage
   Map<String, dynamic> toJson() {
@@ -42,7 +42,7 @@ class CartItemModel {
       title: json['title'] as String,
       size: json['size'] as String?,
       color: json['color'] as String?,
-      price: json['price'] as int,
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
       quantity: json['quantity'] as int,
     );
   }

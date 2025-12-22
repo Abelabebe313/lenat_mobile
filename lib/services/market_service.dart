@@ -2,7 +2,6 @@ import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:lenat_mobile/models/catagory_model.dart';
 import 'package:lenat_mobile/models/market_product_model.dart';
 import 'package:lenat_mobile/services/graphql_service.dart';
-import 'dart:convert'; // Added for jsonEncode
 
 class MarketPlaceService {
   static const String _getProductsByCategoryQuery = '''
@@ -112,7 +111,7 @@ class MarketPlaceService {
         variables: {'category_id': categoryId},
       );
 
-      final QueryResult result = await client.queryWithTokenRefresh(options); 
+      final QueryResult result = await client.queryWithTokenRefresh(options);
 
       if (result.hasException) {
         print('Error fetching products by category: ${result.exception}');
@@ -145,20 +144,62 @@ class MarketPlaceService {
             refresh ? FetchPolicy.networkOnly : FetchPolicy.cacheAndNetwork,
       );
 
+      print("=> Featured Products Query: ${options.document}");
       final QueryResult result = await client.queryWithTokenRefresh(options);
+
+      print("=> Query Result - hasException: ${result.hasException}");
+      print("=> Query Result - data: ${result.data}");
 
       if (result.hasException) {
         print('Error fetching products by featured: ${result.exception}');
+        print('Exception details: ${result.exception?.graphqlErrors}');
         throw result.exception!;
       }
 
-      final List<dynamic> marketplaceProducts =
-          result.data?['marketplace_products'] as List<dynamic>;
-      return marketplaceProducts
-          .map((product) => MarketPlaceModel.fromJson(product))
-          .toList();
-    } catch (e) {
+      if (result.data == null) {
+        print('Warning: result.data is null');
+        return [];
+      }
+
+      final dynamic marketplaceProductsData =
+          result.data?['marketplace_products'];
+      print(
+          "=> marketplace_products data type: ${marketplaceProductsData.runtimeType}");
+      print("=> marketplace_products data: $marketplaceProductsData");
+
+      if (marketplaceProductsData == null) {
+        print('Warning: marketplace_products is null');
+        return [];
+      }
+
+      if (marketplaceProductsData is! List) {
+        print(
+            'Error: marketplace_products is not a List, it is: ${marketplaceProductsData.runtimeType}');
+        return [];
+      }
+
+      final List<dynamic> marketplaceProducts = marketplaceProductsData;
+      print("=> Found ${marketplaceProducts.length} featured products");
+
+      final List<MarketPlaceModel> products = [];
+      for (int i = 0; i < marketplaceProducts.length; i++) {
+        try {
+          print("=> Parsing product $i: ${marketplaceProducts[i]}");
+          final product = MarketPlaceModel.fromJson(marketplaceProducts[i]);
+          products.add(product);
+        } catch (e, stackTrace) {
+          print('Error parsing product $i: $e');
+          print('Stack trace: $stackTrace');
+          print('Product data: ${marketplaceProducts[i]}');
+          // Continue with other products instead of failing completely
+        }
+      }
+
+      print("=> Successfully parsed ${products.length} products");
+      return products;
+    } catch (e, stackTrace) {
       print('Exception in getFeaturedMarketPlaceProducts: $e');
+      print('Stack trace: $stackTrace');
       throw Exception('Failed to fetch featured market place products: $e');
     }
   }
@@ -207,8 +248,7 @@ class MarketPlaceService {
       final MutationOptions options = MutationOptions(
         document: gql(_createOrder),
         variables: {
-          'items':
-              items, // Pass the items array directly, not wrapped in another object
+          'items': items,
         },
       );
 

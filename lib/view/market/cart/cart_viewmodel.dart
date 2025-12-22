@@ -8,7 +8,7 @@ class CartViewModel extends ChangeNotifier {
   List<CartItemModel> _cartItems = [];
   bool _isLoading = false;
   String? _error;
-  CartTotals _totals = CartTotals(subtotal: 0, deliveryFee: 0, total: 0);
+  CartTotals _totals = CartTotals(subtotal: 0.0, deliveryFee: 0.0, total: 0.0);
 
   // Getters
   List<CartItemModel> get cartItems => _cartItems;
@@ -102,7 +102,11 @@ class CartViewModel extends ChangeNotifier {
   }
 
   // Format price with currency
-  String formatPrice(int price) {
-    return '$price ብር';
+  String formatPrice(double price) {
+    // Format price to show as integer if it's a whole number, otherwise show 2 decimal places
+    if (price == price.truncateToDouble()) {
+      return '${price.toInt()} ብር';
+    }
+    return '${price.toStringAsFixed(2)} ብር';
   }
 }

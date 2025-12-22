@@ -27,38 +27,34 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   void initState() {
     super.initState();
     // Initialize selected indices only if variants are available
-    if (widget.product.variants.size != null &&
-        widget.product.variants.size!.isNotEmpty) {
+    if (widget.product.variants?.size != null) {
       selectedSizeIndex = 0;
     }
-    if (widget.product.variants.color != null &&
-        widget.product.variants.color!.isNotEmpty) {
+    if (widget.product.variants?.color != null) {
       selectedColorIndex = 0;
     }
 
     // Debug print to see the variants data
-    print('Size variants: ${widget.product.variants.size}');
-    print('Color variants: ${widget.product.variants.color}');
+    print('Size variants: ${widget.product.variants?.size}');
+    print('Color variants: ${widget.product.variants?.color}');
   }
 
   // Get selected size
   String? get selectedSize {
     if (selectedSizeIndex == null ||
-        widget.product.variants.size == null ||
-        widget.product.variants.size!.isEmpty) {
+        widget.product.variants?.size == null ) {
       return null;
     }
-    return widget.product.variants.size![selectedSizeIndex!];
+    return widget.product.variants?.size![selectedSizeIndex!];
   }
 
   // Get selected color
   String? get selectedColor {
     if (selectedColorIndex == null ||
-        widget.product.variants.color == null ||
-        widget.product.variants.color!.isEmpty) {
+        widget.product.variants?.color == null) {
       return null;
     }
-    return widget.product.variants.color![selectedColorIndex!];
+    return widget.product.variants?.color![selectedColorIndex!];
   }
 
   // Add to cart
@@ -158,10 +154,10 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: widget.product.productImages.isNotEmpty
+                      child: widget.product.productImages?.isNotEmpty ?? false
                           ? CachedNetworkImage(
                               imageUrl:
-                                  widget.product.productImages[0].medium.url,
+                                  widget.product.productImages![0].medium.url,
                               fit: BoxFit.cover,
                               width: double.infinity,
                               placeholder: (context, url) => Center(
@@ -193,7 +189,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                       ),
                     ),
                   ),
-                  if (widget.product.productImages.length > 1)
+                  if ((widget.product.productImages?.length ?? 0) > 1)
                     Positioned(
                       bottom: 10,
                       left: 0,
@@ -208,7 +204,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                           ),
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
-                            itemCount: widget.product.productImages.length,
+                            itemCount: widget.product.productImages?.length ?? 0,
                             itemBuilder: (context, index) {
                               return Padding(
                                 padding: const EdgeInsets.symmetric(
@@ -217,7 +213,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                                   borderRadius: BorderRadius.circular(10),
                                   child: CachedNetworkImage(
                                     imageUrl: widget.product
-                                        .productImages[index].medium.url,
+                                        .productImages![index].medium.url,
                                     fit: BoxFit.cover,
                                     width: 80,
                                     placeholder: (context, url) => Container(
@@ -252,7 +248,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 children: [
                   Expanded(
                     child: Text(
-                      widget.product.name,
+                      widget.product.name ?? '',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -268,7 +264,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.product.description,
+                    widget.product.description ?? '',
                     maxLines: isDescriptionExpanded ? null : 2,
                     overflow: isDescriptionExpanded
                         ? TextOverflow.visible
@@ -299,8 +295,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               ),
 
               // Size Selection - Only show if sizes are available
-              if (widget.product.variants.size != null &&
-                  widget.product.variants.size!.isNotEmpty)
+              if (widget.product.variants?.size != null )
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -321,7 +316,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                         alignment: WrapAlignment.start,
                         runSpacing: 12,
                         children: List.generate(
-                            widget.product.variants.size!.length, (index) {
+                            widget.product.variants?.size?.length ?? 0, (index) {
                           final isSelected = selectedSizeIndex == index;
                           return GestureDetector(
                             onTap: () {
@@ -342,7 +337,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                                 ),
                               ),
                               child: Text(
-                                widget.product.variants.size![index],
+                                widget.product.variants?.size?[index] ?? '',
                                 style: TextStyle(
                                   color:
                                       isSelected ? Colors.white : Colors.black,
@@ -359,8 +354,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 ),
 
               // Color Selection - Only show if colors are available
-              if (widget.product.variants.color != null &&
-                  widget.product.variants.color!.isNotEmpty)
+              if (widget.product.variants?.color != null)
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -381,7 +375,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                         alignment: WrapAlignment.start,
                         runSpacing: 12,
                         children: List.generate(
-                            widget.product.variants.color!.length, (index) {
+                            widget.product.variants?.color?.length ?? 0, (index) {
                           final isSelected = selectedColorIndex == index;
                           return GestureDetector(
                             onTap: () {
@@ -402,7 +396,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                                 ),
                               ),
                               child: Text(
-                                widget.product.variants.color![index],
+                                widget.product.variants?.color?[index] ?? '',
                                 style: TextStyle(
                                   color:
                                       isSelected ? Colors.white : Colors.black,
@@ -452,7 +446,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                   ),
                 ),
                 Text(
-                  "${widget.product.price} ብር",
+                  "${widget.product.price ?? 0} ብር",
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

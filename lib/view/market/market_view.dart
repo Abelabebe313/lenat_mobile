@@ -12,7 +12,6 @@ import 'package:lenat_mobile/core/colors.dart';
 import 'package:lenat_mobile/view/market/market_viewmodel.dart';
 import 'package:lenat_mobile/view/market/widgets/product_detail_page.dart';
 import 'package:lenat_mobile/view/market/widgets/market_item_widget.dart';
-import 'package:lenat_mobile/models/catagory_model.dart';
 
 class MarketView extends StatefulWidget {
   const MarketView({super.key});
@@ -252,8 +251,7 @@ class _MarketViewState extends State<MarketView> {
                             child: marketViewModel.featuredProducts.isNotEmpty && newArrival != null
                                 ? CachedNetworkImage(
                                     imageUrl: newArrival
-                                            .productImages.last.medium.url ??
-                                        '',
+                                            .productImages!.last.medium.url,
                                     fit: BoxFit.cover,
                                     width: double.infinity,
                                     height: 120,
@@ -330,7 +328,7 @@ class _MarketViewState extends State<MarketView> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          newArrival.name,
+                                          newArrival.name ?? '',
                                           style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w400,
@@ -339,8 +337,8 @@ class _MarketViewState extends State<MarketView> {
                                         ),
                                         Text(
                                           profileViewModel.isAmharic
-                                              ? "${newArrival.price} ብር"
-                                              : "${newArrival.price} Birr",
+                                              ? "${newArrival.price ?? 0} ብር"
+                                              : "${newArrival.price ?? 0} Birr",
                                           style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w700,
@@ -490,22 +488,60 @@ class _MarketViewState extends State<MarketView> {
                             const Icon(Icons.error_outline,
                                 size: 48, color: Colors.red),
                             const SizedBox(height: 16),
-                            const Text(
-                              'Failed to load products',
-                              style: TextStyle(color: Colors.red),
+                            Text(
+                              profileViewModel.isAmharic
+                                  ? 'ምርቶችን ማምጣት አልተሳካም'
+                                  : 'Failed to load products',
+                              style: const TextStyle(color: Colors.red),
                             ),
+                            if (marketViewModel.errorMessage != null) ...[
+                              const SizedBox(height: 8),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                                child: Text(
+                                  marketViewModel.errorMessage!,
+                                  style: const TextStyle(
+                                    color: Colors.red,
+                                    fontSize: 12,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 8),
                             ElevatedButton(
                               onPressed: () =>
                                   marketViewModel.loadFeaturedProducts(),
-                              child: const Text('Retry'),
+                              child: Text(profileViewModel.isAmharic
+                                  ? 'እንደገና ሞክር'
+                                  : 'Retry'),
                             ),
                           ],
                         ),
                       )
                     else if (marketViewModel.featuredProducts.isEmpty)
-                      const Center(
-                        child: Text('No featured products available'),
+                      Center(
+                        child: Column(
+                          children: [
+                            const Icon(Icons.inventory_2_outlined,
+                                size: 48, color: Colors.grey),
+                            const SizedBox(height: 16),
+                            Text(
+                              profileViewModel.isAmharic
+                                  ? 'ምንም የተመረጡ ምርቶች የሉም'
+                                  : 'No featured products available',
+                              style: const TextStyle(color: Colors.grey),
+                            ),
+                            const SizedBox(height: 8),
+                            ElevatedButton(
+                              onPressed: () =>
+                                  marketViewModel.refreshFeaturedProducts(),
+                              child: Text(profileViewModel.isAmharic
+                                  ? 'እንደገና ሞክር'
+                                  : 'Refresh'),
+                            ),
+                          ],
+                        ),
                       )
                     else
                       GridView.builder(

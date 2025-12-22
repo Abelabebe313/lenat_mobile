@@ -8,7 +8,7 @@ class CheckoutViewModel extends ChangeNotifier {
   final MarketPlaceService _marketService = MarketPlaceService();
 
   List<CartItemModel> _cartItems = [];
-  CartTotals _totals = CartTotals(subtotal: 0, deliveryFee: 0, total: 0);
+  CartTotals _totals = CartTotals(subtotal: 0.0, deliveryFee: 0.0, total: 0.0);
 
   String _selectedPaymentMethod = 'cash';
   String _phoneNumber = '';
@@ -90,6 +90,8 @@ class CheckoutViewModel extends ChangeNotifier {
         Map<String, dynamic> orderItem = {
           'product_id': item.productId,
           'quantity': item.quantity,
+          'phone_number': _phoneNumber,
+          'address': _address,
         };
 
         // Add variant information if available

@@ -53,12 +53,12 @@ class CartService {
         // Add new item if product doesn't exist
         currentCart.add(
           CartItemModel(
-            productId: product.id,
+            productId: product.id ?? '',
             imageUrl: product.mainImageUrl,
-            title: product.name,
+            title: product.name ?? '' ,
             size: selectedSize,
             color: selectedColor,
-            price: product.price,
+            price: product.price ?? 0.0,
             quantity: quantity,
           )
         );
@@ -119,7 +119,7 @@ class CartService {
     try {
       final List<CartItemModel> items = await getCartItems();
       
-      int subtotal = 0;
+      double subtotal = 0.0;
       for (var item in items) {
         subtotal += item.totalPrice;
       }
@@ -129,20 +129,20 @@ class CartService {
 
       return CartTotals(
         subtotal: subtotal,
-        deliveryFee: deliveryFee.toInt(),
-        total: total.toInt(),
+        deliveryFee: deliveryFee,
+        total: total,
       );
     } catch (e) {
       print('Error calculating cart totals: $e');
-      return CartTotals(subtotal: 0, deliveryFee: 0, total: 0);
+      return CartTotals(subtotal: 0.0, deliveryFee: 0.0, total: 0.0);
     }
   }
 }
 
 class CartTotals {
-  final int subtotal;
-  final int deliveryFee;
-  final int total;
+  final double subtotal;
+  final double deliveryFee;
+  final double total;
 
   CartTotals({
     required this.subtotal,

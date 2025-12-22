@@ -23,7 +23,7 @@ class MarketItemWidget extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(10),
-                child: product.productImages.isNotEmpty
+                child: product.productImages?.isNotEmpty ?? false
                     ? CachedNetworkImage(
                         imageUrl: product.mainImageUrl,
                         fit: BoxFit.cover,
@@ -79,7 +79,7 @@ class MarketItemWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      product.name,
+                      product.name ?? '',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

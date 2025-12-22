@@ -97,13 +97,17 @@ class MarketViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
+      print('MarketViewModel: Starting to load featured products...');
       // Add a small delay to ensure any token refresh operations have completed
       await Future.delayed(const Duration(milliseconds: 300));
       final products = await _marketService.getFeaturedProducts();
+      print('MarketViewModel: Received ${products.length} featured products');
       _featuredProducts = products;
       _hasError = false;
-    } catch (e) {
+      print('MarketViewModel: Successfully loaded ${_featuredProducts.length} featured products');
+    } catch (e, stackTrace) {
       print('Error in MarketViewModel.loadFeaturedProducts: $e');
+      print('Stack trace: $stackTrace');
       _hasError = true;
       _errorMessage = e.toString();
 
