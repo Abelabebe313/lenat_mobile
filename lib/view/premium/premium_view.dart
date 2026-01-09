@@ -1,10 +1,8 @@
-import 'package:chapasdk/chapasdk.dart';
 import 'package:flutter/material.dart';
 import 'package:lenat_mobile/core/colors.dart';
 import 'package:lenat_mobile/view/premium/premium_viewmodel.dart';
 import 'package:lenat_mobile/view/premium/widget/each_subscription.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class PremiumView extends StatefulWidget {
   const PremiumView({super.key});
@@ -293,38 +291,9 @@ class _PremiumViewState extends State<PremiumView> {
                     width: MediaQuery.of(context).size.width * 0.7,
                     child: ElevatedButton(
                       onPressed: () async {
-                        // vm.proceedToPayment();
-                        final prefs = await SharedPreferences.getInstance();
-                        await prefs.setBool('isPaid', true);
-                        Chapa.paymentParameters(
-                          context: context,
-                          publicKey:
-                              'CHAPUBK_TEST-j2vSkAytRDGAk3mXAVRhb9C6tyALG7Ep',
-                          currency: 'ETB',
-                          amount: viewModel.packages[selectedIndex]["price"]
-                              .toString(),
-                          email: 'fetanchapa.co',
-                          phone: '0900123456',
-                          firstName: 'Israel',
-                          lastName: 'Goytom',
-                          txRef: 'txn_${DateTime.now().millisecondsSinceEpoch}',
-                          title: 'Order Payment',
-                          desc: 'Payment for order #12345',
-                          nativeCheckout: true,
-                          namedRouteFallBack: '/main',
-                          showPaymentMethodsOnGridView: true,
-                          availablePaymentMethods: [
-                            'mpesa',
-                            'cbebirr',
-                            'telebirr',
-                            'ebirr',
-                          ],
-                          onPaymentFinished: (message, reference, amount) {
-                            Navigator.pop(context);
-                            viewModel.buySubscription(context);
-                          },
-                          buttonColor: Primary,
-                        );
+                        // For iOS, we'll use Apple In-App Purchase instead of Chapa
+                        // TODO: Implement Apple In-App Purchase integration
+                        await viewModel.buySubscription(context);
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Primary,

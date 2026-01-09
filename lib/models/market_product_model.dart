@@ -39,13 +39,13 @@ class MarketPlaceModel {
           // null - use empty map
           variantsData = {};
         } else if (rawVariants is String) {
-          // If it's a string, try to parse it
-          try {
+        // If it's a string, try to parse it
+        try {
             dynamic parsed = jsonDecode(rawVariants);
             if (parsed is Map) {
               variantsData = Map<String, dynamic>.from(parsed);
             }
-          } catch (e) {
+        } catch (e) {
             // Failed to parse - use empty map
             variantsData = {};
           }

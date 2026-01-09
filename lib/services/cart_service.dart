@@ -58,7 +58,7 @@ class CartService {
             title: product.name ?? '' ,
             size: selectedSize,
             color: selectedColor,
-            price: product.price ?? 0.0,
+            price: product.price?.toDouble() ?? 0.0,
             quantity: quantity,
           )
         );

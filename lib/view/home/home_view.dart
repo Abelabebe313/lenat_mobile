@@ -216,98 +216,129 @@ class _HomeViewState extends State<HomeView> {
                   ),
                   width: MediaQuery.of(context).size.width,
                   padding: EdgeInsets.all(10.0),
-                  child: Row(
-                    spacing: 10.0,
+                  child: Column(
                     children: [
-                      GestureDetector(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            barrierDismissible: true,
-                            builder: (context) => FullScreenImageModal(
-                              imageUrl: viewModel.randomHighlightPost!.media.url.isNotEmpty
-                                  ? viewModel.randomHighlightPost!.media.url
-                                  : 'assets/images/image.png',
-                              title: viewModel.randomHighlightPost!.description?.isNotEmpty == true
-                                  ? viewModel.randomHighlightPost!.description!
-                                  : (profileViewModel.isAmharic ? "የሳምንቱ ዋና መልእክት" : "Weekly Highlight"),
-                            ),
-                          );
-                        },
-                        child: Container(
-                          width: 150.0,
-                          height: 180.0,
-                          clipBehavior: Clip.hardEdge,
+                      // Show error message if there's an error but we have cached data
+                      if (viewModel.highlightError != null)
+                        Container(
+                          padding: EdgeInsets.all(8.0),
+                          margin: EdgeInsets.only(bottom: 8.0),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20.0),
+                            color: Colors.orange.shade50,
+                            borderRadius: BorderRadius.circular(10.0),
+                            border: Border.all(color: Colors.orange.shade200),
                           ),
-                          child: viewModel.randomHighlightPost!.media.url.isNotEmpty
-                              ? Image.network(
-                                  viewModel.randomHighlightPost!.media.url,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) => Image.asset(
-                                    'assets/images/image.png',
-                                    fit: BoxFit.cover,
+                          child: Row(
+                            children: [
+                              Icon(Icons.warning_amber_rounded, 
+                                   color: Colors.orange.shade700, size: 16),
+                              SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  viewModel.highlightError!,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.orange.shade900,
                                   ),
-                                )
-                              : Image.asset(
-                                  'assets/images/image.png',
-                                  fit: BoxFit.cover,
                                 ),
+                              ),
+                            ],
+                          ),
                         ),
+                      Row(
+                        spacing: 10.0,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                barrierDismissible: true,
+                                builder: (context) => FullScreenImageModal(
+                                  imageUrl: viewModel.randomHighlightPost!.media.url.isNotEmpty
+                                      ? viewModel.randomHighlightPost!.media.url
+                                      : 'assets/images/image.png',
+                                  title: viewModel.randomHighlightPost!.description?.isNotEmpty == true
+                                      ? viewModel.randomHighlightPost!.description!
+                                      : (profileViewModel.isAmharic ? "የሳምንቱ ዋና መልእክት" : "Weekly Highlight"),
+                                ),
+                              );
+                            },
+                            child: Container(
+                              width: 150.0,
+                              height: 180.0,
+                              clipBehavior: Clip.hardEdge,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20.0),
+                              ),
+                              child: viewModel.randomHighlightPost!.media.url.isNotEmpty
+                                  ? Image.network(
+                                      viewModel.randomHighlightPost!.media.url,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                                        'assets/images/image.png',
+                                        fit: BoxFit.cover,
+                                      ),
+                                    )
+                                  : Image.asset(
+                                      'assets/images/image.png',
+                                      fit: BoxFit.cover,
+                                    ),
+                            ),
+                          ),
+                          SizedBox(
+                            width: 190.0,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  viewModel.randomHighlightPost!.description?.isNotEmpty == true
+                                      ? viewModel.randomHighlightPost!.description!
+                                      : (profileViewModel.isAmharic ? "የሳምንቱ ዋና መልእክት" : "Weekly Highlight"),
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 20.0,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                SizedBox(height: 10.0),
+                                Text(
+                                  profileViewModel.isAmharic 
+                                      ? "የተለያዩ ጥልቀት ያላቸው መረጃዎችን ለማየት ይህን ይጫኑ"
+                                      : "Tap to discover new and different content for your pregnancy journey",
+                                  maxLines: 4,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                SizedBox(height: 20.0),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    // Refresh to get a new random highlight
+                                    context.read<HomeViewModel>().forceRefreshRandomHighlight(context);
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Primary,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 36,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    profileViewModel.isAmharic ? "አድስ" : "Refresh",
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
+                                      fontFamily: 'NotoSansEthiopic',
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
                       ),
-                      SizedBox(
-                        width: 190.0,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              viewModel.randomHighlightPost!.description?.isNotEmpty == true
-                                  ? viewModel.randomHighlightPost!.description!
-                                  : (profileViewModel.isAmharic ? "የሳምንቱ ዋና መልእክት" : "Weekly Highlight"),
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20.0,
-                              ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            SizedBox(height: 10.0),
-                            Text(
-                              profileViewModel.isAmharic 
-                                  ? "የተለያዩ ጥልቀት ያላቸው መረጃዎችን ለማየት ይህን ይጫኑ"
-                                  : "Tap to discover new and different content for your pregnancy journey",
-                              maxLines: 4,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            SizedBox(height: 20.0),
-                            ElevatedButton(
-                              onPressed: () {
-                                // Refresh to get a new random highlight
-                                context.read<HomeViewModel>().forceRefreshRandomHighlight(context);
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Primary,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 36,
-                                ),
-                              ),
-                              child: Text(
-                                profileViewModel.isAmharic ? "አድስ" : "Refresh",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white,
-                                  fontFamily: 'NotoSansEthiopic',
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
                     ],
                   ),
                 )

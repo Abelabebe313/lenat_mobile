@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:lenat_mobile/services/auth_service.dart';
 import 'package:lenat_mobile/services/local_storage.dart';
-import 'package:chapasdk/chapasdk.dart';
 import 'package:lenat_mobile/view/profile/profile_viewmodel.dart';
 import 'package:provider/provider.dart';
 
